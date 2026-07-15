@@ -38,7 +38,8 @@ Maps onto `sense → evaluate → correct → compose`, applied to orchestrating
 
 - A second pass of agents, still **read-only**: no longer "investigate everything" but "**resolve these specific flags** and give me even-shaped cards."
 - One card per task with fixed fields: real status · what is done (evidence: commits, files, lines) · what exactly is missing · difficulty (XS–XL) · dependencies/blocks (whose?) · trap/risk · verification required.
-- The diagnosis closes **before** touching a line of code. Being clear is the deliverable of this phase.
+- **The diagnosis produces an explicit verdict — not impressions.** When more than one hypothesis fits, state the **competing models** side by side and cite the **file:line evidence that refutes** each one you discard. A verdict with a discarded model and no refuting evidence is a guess wearing a verdict's clothes.
+- The diagnosis closes **before** touching a line of code. Being clear is the deliverable of this phase. A good diagnosis leaves a durable artifact — a map turns the next investigation of the same question into a **lookup** (see [`mapping-playbook.md`](mapping-playbook.md)); a costly diagnosis with no artifact is paid for twice.
 
 ### 4. Compose within constraints
 
@@ -71,5 +72,5 @@ On close you have: (1) state clarity — what exists, how it stands, what is mis
 ## Relationship to other playbooks
 
 - **pullfrog-worker-playbook** — how a worker classifies findings (one-off vs. 3+ pattern) and when it authorizes a push. Invoked inside phase 4 when a worker runs Pullfrog. *(Pending — not yet written as its own doc. Pullfrog currently appears only as an issue source in `guardian-chain.md`; the worker-classification behavior is undocumented.)*
-- **two-workers / worktrees pattern** — working-dir isolation. Invoked in phases 1 and 4 whenever there is more than one worker. *(Pending — not yet written as its own doc. The closest existing material is the subagent-boundary notes in `patterns/multi-agent-orchestration.md`, which cover context propagation but not worktree isolation.)*
+- **[worktrees pattern](worktrees.md)** — working-dir isolation and working-state persistence. Invoked in phases 1 and 4 whenever there is more than one worker. Complements the subagent-boundary notes in [`multi-agent-orchestration.md`](multi-agent-orchestration.md) (context propagation) with the isolation and persistence rules those subagents run under.
 - This loop is the one that **decides to launch them**; they are how each behaves once launched.
