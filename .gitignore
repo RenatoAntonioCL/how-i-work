@@ -1,3 +1,7 @@
 .DS_Store
 *.zip
 files/
+
+# Personal, non-agnostic working note — must not reach this public repo.
+# Follow-up: distill to a generic guardian-chain or discard (tracked as an issue).
+guardian-chain.md
