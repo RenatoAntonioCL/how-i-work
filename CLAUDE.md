@@ -24,6 +24,7 @@ Markdown only. No build, no runtime, no tests — content quality is the only th
 - `templates/` — base files copied into new projects (`CLAUDE.md`, `CONTEXT.md`,
   `ARCHITECTURE.md`, `ADR.md`, `POSTMORTEM.md`, `PULL_REQUEST.md`) plus
   `CLAUDE_GLOBAL.md`, the source for `~/.claude/CLAUDE.md`.
+- `patterns/` — empirical patterns and loops for how I run work (multi-agent orchestration, diagnosis-before-dispatch).
 - `research/` — notes from events and reading, with connections to my work.
 - `.github/pull_request_template.md` — active PR template for this repo.
 
